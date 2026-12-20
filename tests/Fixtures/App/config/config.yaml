@@ -1,0 +1,27 @@
+framework:
+  messenger:
+    transports:
+      sync: 'sync://'
+
+wexample_symfony_retention:
+  policies:
+    # The application keeps its drafts a week, whatever their package says.
+    fixture_drafts: P7D
+
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: true
+
+  # Two packages' policies: implementing the interface is all each does.
+  fixture.policy.drafts:
+    class: Wexample\SymfonyRetention\Tests\Fixtures\Policy\RecordingPolicy
+    arguments: ['fixture_drafts', 'P30D', 4]
+
+  fixture.policy.archives:
+    class: Wexample\SymfonyRetention\Tests\Fixtures\Policy\RecordingPolicy
+    arguments: ['fixture_archives', ~, 0]
+
+  test.retention_runner:
+    alias: Wexample\SymfonyRetention\Service\RetentionRunner

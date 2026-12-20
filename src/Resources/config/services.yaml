@@ -1,0 +1,19 @@
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        public: false
+
+    Wexample\SymfonyRetention\:
+        resource: '../../{Command,Service}'
+
+    # The pass, once a day. A tag rather than #[AsPeriodicTask]: an application
+    # linking this package before installing symfony/scheduler would not compile
+    # with the attribute, while a tag nobody reads is left alone.
+    Wexample\SymfonyRetention\Service\RetentionRunner:
+        tags:
+            - name: 'scheduler.task'
+              trigger: 'every'
+              frequency: !php/const Wexample\SymfonyRetention\Service\RetentionRunner::FREQUENCY
+              from: !php/const Wexample\SymfonyRetention\Service\RetentionRunner::FROM
+              method: 'applyAll'

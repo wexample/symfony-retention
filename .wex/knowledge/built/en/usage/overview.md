@@ -55,3 +55,7 @@ An application without the bundle builds as before, and nothing of that package 
 | `remote_traffic_calls` | Requests to the remotes | 30 days | `symfony-remote-traffic`, which requires this bundle |
 | `schedule_runs` | Runs of the scheduled tasks, those still running left alone | 30 days | `symfony-schedule` |
 | `monitoring_incidents` | Closed incidents | `retention_days` of `symfony-monitoring`, 180 by default | `symfony-monitoring` |
+| `api_batch_keys` | Keys of the batch items received | `batch.retention` of `symfony-api`, 30 days by default | `symfony-api`, where batches are received |
+| `activity_<category>` | The activity of one category, deleted or anonymized as it says | The category's `retention_days`; for good by default | `symfony-activity`, one per category declared |
+
+Not among them, on purpose: `symfony-analytics` rolls its finished months up before it deletes and does so by itself once a day (`auto_maintenance`); `symfony-tunnels` drops its expired sessions every fifteen minutes, by a task of its own.

@@ -3,7 +3,7 @@
   "description": "How long an application keeps what it records: each package says what expires and how, one pass applies them all every day",
   "type": "library",
   "license": "MIT",
-  "version": "1.0.1",
+  "version": "2.0.0",
   "autoload": {
     "psr-4": {
       "Wexample\\SymfonyRetention\\": "src/"

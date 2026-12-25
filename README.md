@@ -1,6 +1,6 @@
 # symfony-retention
 
-Version: 2.0.1
+Version: 2.0.2
 
 How long an application keeps what it records: each package says what expires and how, one pass applies them all every day
 
